@@ -1,0 +1,343 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div id="category_model" class="header-cate-model main-gambo-model modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog category-area" role="document">
+        <div class="category-area-inner">
+            <div class="modal-header">
+                <button type="button" class="close btn-close" data-dismiss="modal" aria-label="Close">
+                    <i class="uil uil-multiply"></i>
+                </button>
+            </div>
+            <div class="category-model-content modal-content">
+                <div class="cate-header">
+                    <h4>Select Category</h4>
+                </div>
+                <ul class="category-by-cat">
+                    {% for category in categories %}
+                    <li class="category-with-sub">
+                        <a href="{% url 'products:category' category.slug %}" class="single-cat-item">
+                            <div class="icon">
+                                {% if category.image %}
+                                <img src="{{ category.image.url }}" alt="{{ category.name }}" loading="lazy">
+                                {% else %}
+                                <img src="{% static 'images/category/default.svg' %}" alt="{{ category.name }}"
+                                    loading="lazy">
+                                {% endif %}
+                            </div>
+                            <div class="text">{{ category.name }}</div>
+                        </a>
+                        {% if category.subcategories.all %}
+                        <div class="subcat-dropdown">
+                            {% for subcategory in category.subcategories.all %}
+                            <a href="{% url 'products:subcategory' subcategory.slug %}" class="subcat-link">
+                                {{ subcategory.name }}
+                            </a>
+                            {% empty %}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+                <a href="#" class="morecate-btn"><i class="uil uil-apps"></i>More Categories</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<section class="hero-section animate-fade-in">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 col-md-12">
+                <div class="hero-content animate-fade-in-up">
+                    <h1 class="hero-title">Discover Amazing Products at Unbeatable Prices</h1>
+                    <p class="hero-subtitle">Shop from thousands of products with fast delivery and secure checkout</p>
+                    <div class="hero-cta">
+                        <a href="{% url 'products:index' %}" class="btn-modern btn-primary">
+                            <i class="uil uil-shopping-bag"></i>
+                            Shop Now
+                        </a>
+                        <a href="{% url 'offers:list' %}" class="btn-modern btn-outline"
+                            style="border-color: white; color: white;">
+                            <i class="uil uil-gift"></i>
+                            View Offers
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12">
+                <div class="hero-image animate-fade-in-right">
+                    <img src="{% static 'frontend/images/hero-shopping.svg' %}" alt="Shopping"
+                        onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section style="padding: var(--space-16) 0; background: var(--gray-50);">
+    <div class="container">
+        <div class="section-header">
+            <p class="section-subtitle">Why Choose Us</p>
+            <h2 class="section-title">Your Trusted Shopping Partner</h2>
+        </div>
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-box animate-fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="feature-icon">
+                        <i class="uil uil-truck"></i>
+                    </div>
+                    <h3 class="feature-title">Fast Delivery</h3>
+                    <p class="feature-description">Get your orders delivered within 24-48 hours across the country</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-box animate-fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="feature-icon">
+                        <i class="uil uil-shield-check"></i>
+                    </div>
+                    <h3 class="feature-title">100% Authentic</h3>
+                    <p class="feature-description">All products are verified and guaranteed to be authentic</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-box animate-fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="feature-icon">
+                        <i class="uil uil-lock-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Secure Payment</h3>
+                    <p class="feature-description">Your transactions are protected with industry-standard encryption</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-box animate-fade-in-up" style="animation-delay: 0.4s;">
+                    <div class="feature-icon">
+                        <i class="uil uil-headphones-alt"></i>
+                    </div>
+                    <h3 class="feature-title">24/7 Support</h3>
+                    <p class="feature-description">Our customer service team is always here to help you</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="wrapper">
+    <!-- Categories -->
+    <div class="section145" style="padding: var(--space-16) 0;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="section-header">
+                        <p class="section-subtitle">Shop By</p>
+                        <h2 class="section-title">Popular Categories</h2>
+                    </div>
+                    {% if categories.count > 0 %}
+                    <div class="owl-carousel cate-slider owl-theme">
+                        {% for category in categories %}
+                        <div class="item category-with-sub">
+                            <a href="{% url 'products:category' category.slug %}" class="category-item">
+                                <div class="cate-img">
+                                    {% if category.image %}
+                                    <img src="{{ category.image.url }}" alt="{{ category.name }}" loading="lazy">
+                                    {% else %}
+                                    <img src="{% static 'images/category/default.svg' %}" alt="{{ category.name }}"
+                                        loading="lazy">
+                                    {% endif %}
+                                </div>
+                                <h4>{{ category.name }}</h4>
+                            </a>
+                            {% if category.subcategories.all %}
+                            <div class="subcat-dropdown">
+                                {% for subcategory in category.subcategories.all %}
+                                <a href="{% url 'products:subcategory' subcategory.slug %}" class="subcat-link">
+                                    {{ subcategory.name }}
+                                </a>
+                                {% empty %}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="how-order-steps">
+                        <div class="how-order-icon">
+                            <i class="uil uil-apps"></i>
+                        </div>
+                        <h4>No Category Available</h4>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products -->
+    <div class="section145" style="padding: var(--space-16) 0; background: var(--gray-50);">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="section-header">
+                        <p class="section-subtitle">For You</p>
+                        <h2 class="section-title">New Arrivals</h2>
+                        <p class="section-description">Check out our latest products added just for you</p>
+                    </div>
+                    <div class="text-center mb-4">
+                        <a href="{% url 'products:index' %}" class="btn-modern btn-secondary">View All Products</a>
+                    </div>
+                </div>
+                {% if products.count > 0 %}
+                <div class="col-md-12">
+                    <div class="owl-carousel featured-slider owl-theme">
+                        {% for product in products %}
+                        <div class="item">
+                            {% include 'includes/product.html' with product=product %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% else %}
+                <div class="col-lg-12 col-md-12">
+                    <div class="how-order-steps">
+                        <div class="how-order-icon">
+                            <i class="uil uil-shopping-basket"></i>
+                        </div>
+                        <h4>No Product Available</h4>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="newsletter-content">
+            <h2 class="newsletter-title">Subscribe to Our Newsletter</h2>
+            <p class="newsletter-description">Get the latest updates on new products and upcoming sales</p>
+            <form class="newsletter-form" method="post" action="#">
+                {% csrf_token %}
+                <input type="email" name="email" class="newsletter-input" placeholder="Enter your email address"
+                    required>
+                <button type="submit" class="newsletter-button">
+                    <i class="uil uil-envelope"></i>
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block style %}
+<style>
+    .category-by-cat li {
+        margin-bottom: 15px;
+    }
+
+    .category-with-sub {
+        position: relative;
+    }
+
+    .subcat-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #fff;
+        border: 1px solid #eee;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        border-radius: 10px;
+        padding: 10px;
+        min-width: 190px;
+        display: none;
+        z-index: 5;
+    }
+
+    .category-with-sub:hover .subcat-dropdown {
+        display: block;
+    }
+
+    .subcat-link {
+        display: block;
+        padding: 8px 10px;
+        color: #2b2f4c;
+        font-weight: 500;
+        border-radius: 6px;
+        transition: background 0.2s ease, color 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .subcat-link:hover {
+        background: #f2f2f2;
+        color: #f55d2c;
+    }
+
+    .category-model-content .category-with-sub .subcat-dropdown {
+        top: 0;
+        left: 100%;
+        transform: translateX(12px);
+    }
+
+    .subcategory-section {
+        background: linear-gradient(180deg, #f9fafc 0%, #ffffff 100%);
+    }
+
+    .cate-slider {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .cate-slider .owl-stage-outer {
+        overflow: visible;
+    }
+
+    .cate-slider .item {
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Enhanced Category Cards */
+    .category-item {
+        display: block;
+        padding: var(--space-6);
+        background: var(--white);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-md);
+        transition: all var(--transition-base);
+        text-align: center;
+    }
+
+    .category-item:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .cate-img {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto var(--space-4);
+        border-radius: var(--radius-full);
+        overflow: hidden;
+        background: var(--gray-100);
+    }
+
+    .cate-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .category-item h4 {
+        font-size: var(--text-lg);
+        font-weight: var(--font-semibold);
+        color: var(--gray-900);
+        margin: 0;
+    }
+</style>
+{% endblock %}

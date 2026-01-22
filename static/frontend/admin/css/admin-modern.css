@@ -1,0 +1,430 @@
+/* ========================================
+   MODERN ADMIN DASHBOARD STYLES
+   Enhanced styling for admin interface
+   ======================================== */
+
+/* ========================================
+   ADMIN SIDEBAR
+   ======================================== */
+.sb-sidenav {
+    background: linear-gradient(180deg, #2B2F4C 0%, #1E2238 100%) !important;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sb-sidenav .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    padding: 1rem 1.5rem;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.sb-sidenav .nav-link:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.1);
+    border-left-color: #667eea;
+}
+
+.sb-sidenav .nav-link.active {
+    color: #ffffff !important;
+    background: linear-gradient(90deg, rgba(102, 126, 234, 0.25) 0%, transparent 100%);
+    border-left-color: #667eea;
+}
+
+.sb-nav-link-icon {
+    color: #667eea;
+    margin-right: 0.5rem;
+}
+
+/* ========================================
+   ADMIN TOPBAR
+   ======================================== */
+.sb-topnav {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 0.5rem 1rem;
+}
+
+.navbar-brand.logo-brand {
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.frnt-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    margin-right: 1rem;
+}
+
+.frnt-link:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff !important;
+}
+
+/* ========================================
+   DASHBOARD STAT CARDS
+   ======================================== */
+.dashboard-report-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-report-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+}
+
+.dashboard-report-card.purple::before {
+    background: linear-gradient(90deg, #9333EA 0%, #A855F7 100%);
+}
+
+.dashboard-report-card.red::before {
+    background: linear-gradient(90deg, #DC2626 0%, #EF4444 100%);
+}
+
+.dashboard-report-card.info::before {
+    background: linear-gradient(90deg, #2563EB 0%, #3B82F6 100%);
+}
+
+.dashboard-report-card.success::before {
+    background: linear-gradient(90deg, #00d4aa 0%, #00b894 100%);
+}
+
+.dashboard-report-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-report-card .card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.dashboard-report-card .card-title {
+    font-size: 0.875rem;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.dashboard-report-card .card-count {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #111827;
+}
+
+.dashboard-report-card .card-media {
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    opacity: 0.1;
+}
+
+.dashboard-report-card.purple .card-count {
+    color: #9333EA;
+}
+
+.dashboard-report-card.red .card-count {
+    color: #DC2626;
+}
+
+.dashboard-report-card.info .card-count {
+    color: #2563EB;
+}
+
+.dashboard-report-card.success .card-count {
+    color: #00d4aa;
+}
+
+/* ========================================
+   ADMIN CARDS
+   ======================================== */
+.card-static-1,
+.card-static-2 {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border: none;
+}
+
+.card-title-2 {
+    padding: 1.5rem;
+    border-bottom: 1px solid #E5E7EB;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-title-2 h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+/* ========================================
+   ADMIN TABLES
+   ======================================== */
+.table.ucp-table {
+    margin-bottom: 0;
+}
+
+.table.ucp-table thead {
+    background: linear-gradient(135deg, #F9FAFB 0%, #F3F4F6 100%);
+}
+
+.table.ucp-table thead th {
+    font-weight: 600;
+    color: #374151;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    padding: 1rem;
+    border: none;
+}
+
+.table.ucp-table tbody tr {
+    transition: all 0.2s ease;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.table.ucp-table tbody tr:hover {
+    background: #F9FAFB;
+}
+
+.table.ucp-table tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+    color: #4B5563;
+}
+
+/* ========================================
+   BADGES & STATUS
+   ======================================== */
+.badge-item.badge-status {
+    padding: 0.375rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-item.badge-status {
+    background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+    color: #1E40AF;
+}
+
+/* ========================================
+   ACTION BUTTONS
+   ======================================== */
+.action-btns {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.views-btn,
+.edit-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.views-btn {
+    background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+    color: #1E40AF;
+}
+
+.views-btn:hover {
+    background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.3);
+}
+
+.edit-btn {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+    color: #92400E;
+}
+
+.edit-btn:hover {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(245, 158, 11, 0.3);
+}
+
+/* ========================================
+   VIEW BUTTON
+   ======================================== */
+.view-btn.hover-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.view-btn.hover-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    color: #ffffff;
+}
+
+/* ========================================
+   PAGE TITLE & BREADCRUMB
+   ======================================== */
+.page-title {
+    font-size: 1.875rem;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 0.5rem;
+}
+
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 2rem;
+}
+
+.breadcrumb-item {
+    color: #6B7280;
+    font-size: 0.875rem;
+}
+
+.breadcrumb-item.active {
+    color: #667eea;
+    font-weight: 600;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.bg-footer {
+    background: #F9FAFB;
+    border-top: 1px solid #E5E7EB;
+}
+
+.text-muted-1 {
+    color: #6B7280;
+}
+
+.footer-links a {
+    color: #4B5563;
+    margin-left: 1rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #10B981;
+}
+
+/* ========================================
+   DROPDOWN MENU
+   ======================================== */
+.dropdown-menu {
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border: 1px solid #E5E7EB;
+    padding: 0.5rem;
+}
+
+.admin-dropdown-item {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    color: #374151;
+}
+
+.admin-dropdown-item:hover {
+    background: #F3F4F6;
+    color: #667eea;
+}
+
+/* ========================================
+   CHART CONTAINER
+   ======================================== */
+#earningGraph {
+    min-height: 400px;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+    .dashboard-report-card .card-count {
+        font-size: 1.875rem;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    .card-title-2 {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.dashboard-report-card {
+    animation: slideInFromLeft 0.5s ease-out;
+}
+
+.dashboard-report-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.dashboard-report-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dashboard-report-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.dashboard-report-card:nth-child(4) {
+    animation-delay: 0.4s;
+}

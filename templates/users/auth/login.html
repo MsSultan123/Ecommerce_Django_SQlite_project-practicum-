@@ -1,0 +1,128 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, shrink-to-fit=9">
+    <title>{{ settings.site_name|default:"DhakaOn.com" }} | {% block title %}E-commerce{% endblock %}</title>
+
+    <!-- Favicon -->
+    {% if settings.favicon %}
+        <link rel="shortcut icon" href="{{ settings.favicon.url }}" type="image/x-icon">
+        <link rel="icon" href="{{ settings.favicon.url }}" type="image/x-icon">
+    {% else %}
+        <link rel="shortcut icon" href="{% static 'frontend/images/fav.png' %}" type="image/x-icon">
+        <link rel="icon" href="{% static 'frontend/images/fav.png' %}" type="image/x-icon">
+    {% endif %}
+
+    <!-- Styles -->
+    <link href="{% static 'frontend/css/unicons.css' %}" rel="stylesheet">
+    <link href="{% static 'frontend/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'frontend/css/style.css' %}" rel="stylesheet">
+    <link href="{% static 'frontend/css/custom.css' %}" rel="stylesheet"> <!-- Add custom overrides here -->
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+        .auth-card {
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 420px;
+        }
+        .auth-card .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .auth-card h6 {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            position: relative;
+        }
+        .form-group i.lgn_icon {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            color: #999;
+        }
+        .form-group input {
+            padding-left: 40px;
+        }
+        .invalid-feedback {
+            display: block;
+            color: red;
+        }
+        .login-btn {
+            width: 100%;
+            margin-top: 20px;
+        }
+        .auth-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="logo">
+            <a href="{% url 'core:home' %}">
+                <img src="{% if settings.site_logo %}{{ settings.site_logo.url }}{% else %}{% static 'frontend/images/logo.png' %}{% endif %}" alt="{{ settings.site_name|default:'DhakaOn.com' }}" height="40">
+            </a>
+        </div>
+        <h6>Sign In to Your Account</h6>
+        <form method="post" action="{% url 'users:login' %}">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <div class="form-group">
+                <input id="email" name="email" type="email" class="form-control" placeholder="Enter Email" required value="{{ form.email.value|default:'' }}">
+                <i class="uil uil-envelope lgn_icon"></i>
+                {% if form.email.errors %}
+                    <div class="invalid-feedback">{{ form.email.errors|join:", " }}</div>
+                {% endif %}
+            </div>
+            <div class="form-group mt-3">
+                <input id="password" name="password" type="password" class="form-control" placeholder="Enter Password" required>
+                <i class="uil uil-padlock lgn_icon"></i>
+                {% if form.password.errors %}
+                    <div class="invalid-feedback">{{ form.password.errors|join:", " }}</div>
+                {% endif %}
+            </div>
+            <button type="submit" class="btn btn-primary login-btn">Sign In Now</button>
+        </form>
+        <div class="auth-links">
+            <a href="{% url 'users:forgot-password' %}">Forgot Password?</a>
+            <p class="mt-2">Don't have an account? <a href="{% url 'users:signup' %}">Sign Up Now</a></p>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="{% static 'frontend/js/jquery-3.3.1.min.js' %}"></script>
+<script src="{% static 'frontend/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'frontend/js/frontend.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<div class="product-item">
+    <div class="product-card-modern">
+        <a href="{% url 'products:detail' product.slug %}" class="product-card-image">
+            {% if product.primary_image %}
+            <img src="{{ product.primary_image.image.url }}" alt="{{ product.name }}">
+            {% else %}
+            <img src="https://placehold.co/400x400?text=No+Image" alt="{{ product.name }}">
+            {% endif %}
+            {% if product.discount_percentage > 0 %}
+            <div class="product-card-badge">
+                <span class="badge-gradient">-{{ product.discount_percentage }}%</span>
+            </div>
+            {% endif %}
+            <div class="product-card-actions">
+                <button type="button"
+                    class="product-card-action-btn wishlist-btn {% if product.is_wishlisted %}active{% endif %}"
+                    title="Add to Wishlist" data-product="{{ product.id }}">
+                    <i class="uil uil-heart"></i>
+                </button>
+                <button type="button" class="product-card-action-btn quick-view-btn" title="Quick View"
+                    data-product="{{ product.id }}">
+                    <i class="uil uil-eye"></i>
+                </button>
+            </div>
+        </a>
+
+        <div class="product-card-body">
+            <div class="product-card-category">{{ product.category.name }}</div>
+            <h4 class="product-card-title">
+                <a href="{% url 'products:detail' product.slug %}">{{ product.name }}</a>
+            </h4>
+
+            <div class="product-card-rating">
+                <div class="product-card-stars">
+                    <i class="uil uil-star"></i>
+                    <i class="uil uil-star"></i>
+                    <i class="uil uil-star"></i>
+                    <i class="uil uil-star"></i>
+                    <i class="uil uil-star-half-alt"></i>
+                </div>
+                <span class="product-card-reviews">(4.5)</span>
+            </div>
+
+            <div class="product-card-price">
+                <span class="product-card-price-current">{{ settings.currency }}{{ product.final_price }}</span>
+                {% if product.discount_percentage > 0 and product.original_price > product.final_price %}
+                <span class="product-card-price-original">{{ settings.currency }}{{ product.original_price }}</span>
+                {% endif %}
+            </div>
+
+            <div class="product-card-footer">
+                <button type="button" class="product-card-cart-btn add-to-cart-btn" data-product="{{ product.id }}" {% if product.stock <= 0 %}disabled{% endif %}>
+                    <i class="uil uil-shopping-cart-alt"></i>
+                    {% if product.stock <= 0 %} Out of Stock {% else %} Add to Cart {% endif %}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

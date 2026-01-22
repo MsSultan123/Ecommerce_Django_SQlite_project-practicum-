@@ -1,0 +1,12 @@
+Image size cheat sheet (based on your current layout):
+
+Logo (header): 200×60 px PNG (retina: 400×120 px); transparent background.
+Favicon/icons: 32×32 px ICO/PNG; Apple touch 180×180 px PNG; PWA 512×512 px PNG.
+Admin logo (if separate): 160×50 px PNG (retina: 320×100 px).
+Category card image: 200×200 px JPG/PNG; square, center-cropped (renders at ~80×80).
+Subcategory card image: 150–200×150–200 px JPG/PNG; square, center-cropped (renders at ~58×58).
+Product primary (detail/zoom): 1200×1200 px JPG, sRGB, quality ~80, aim ≤300 KB.
+Product listing/thumb: 800×800 px JPG source; generate 400×400 px thumbs for grids/carousels.
+Offer/discount badge (overlay): 120×120 px transparent PNG.
+Offer/discount card (standalone banner): 800×450 px (16:9) JPG/PNG.
+Hero/banner (if used later): 1600×600 px JPG, quality ~80.

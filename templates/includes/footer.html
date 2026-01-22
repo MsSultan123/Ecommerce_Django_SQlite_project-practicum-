@@ -1,0 +1,276 @@
+{% load static %}
+
+<footer class="footer"
+    style="background: linear-gradient(135deg, #2B2F4C 0%, #1E2238 100%); color: var(--white); padding: var(--space-16) 0 0;">
+    <!-- Footer Top Section -->
+    <div class="footer-first-row"
+        style="padding-bottom: var(--space-12); border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 col-sm-12 mb-3 mb-md-0">
+                    <ul class="call-email-alt"
+                        style="display: flex; gap: var(--space-8); list-style: none; padding: 0; margin: 0; flex-wrap: wrap;">
+                        {% if settings.contact_phone %}
+                        <li>
+                            <a href="tel:{{ settings.contact_phone }}" class="callemail"
+                                style="color: var(--white); text-decoration: none; display: flex; align-items: center; gap: var(--space-2); transition: all 0.3s ease;">
+                                <i class="uil uil-dialpad-alt" style="font-size: 1.25rem; color: #FF6B35;"></i>
+                                {{ settings.contact_phone }}
+                            </a>
+                        </li>
+                        {% endif %}
+                        {% if settings.contact_email %}
+                        <li>
+                            <a href="mailto:{{ settings.contact_email }}" class="callemail"
+                                style="color: var(--white); text-decoration: none; display: flex; align-items: center; gap: var(--space-2); transition: all 0.3s ease;">
+                                <i class="uil uil-envelope-alt" style="font-size: 1.25rem; color: #FF6B35;"></i>
+                                {{ settings.contact_email }}
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="social-links-footer" style="text-align: right;">
+                        <ul
+                            style="display: flex; gap: var(--space-3); list-style: none; padding: 0; margin: 0; justify-content: flex-end; flex-wrap: wrap;">
+                            <li>
+                                <a href="#"
+                                    style="width: 40px; height: 40px; border-radius: var(--radius-full); background: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; color: var(--white); transition: all 0.3s ease;">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#"
+                                    style="width: 40px; height: 40px; border-radius: var(--radius-full); background: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; color: var(--white); transition: all 0.3s ease;">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#"
+                                    style="width: 40px; height: 40px; border-radius: var(--radius-full); background: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; color: var(--white); transition: all 0.3s ease;">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#"
+                                    style="width: 40px; height: 40px; border-radius: var(--radius-full); background: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; color: var(--white); transition: all 0.3s ease;">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Main Section -->
+    <div class="footer-second-row" style="padding: var(--space-12) 0;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
+                    <div class="second-row-item">
+                        <h4
+                            style="color: var(--white); font-weight: 700; margin-bottom: var(--space-4); font-size: var(--text-lg);">
+                            Categories</h4>
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li style="margin-bottom: var(--space-2);">
+                                <a href="{% url 'products:index' %}"
+                                    style="color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: var(--space-2);">
+                                    <i class="uil uil-angle-right" style="color: #FF6B35;"></i>
+                                    All Products
+                                </a>
+                            </li>
+                            <li style="margin-bottom: var(--space-2);">
+                                <a href="{% url 'products:featured' %}"
+                                    style="color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: var(--space-2);">
+                                    <i class="uil uil-angle-right" style="color: #FF6B35;"></i>
+                                    Featured Products
+                                </a>
+                            </li>
+                            {% for category in categories|slice:":4" %}
+                            <li style="margin-bottom: var(--space-2);">
+                                <a href="{% url 'products:category' category.slug %}"
+                                    style="color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: var(--space-2);">
+                                    <i class="uil uil-angle-right" style="color: #FF6B35;"></i>
+                                    {{ category.name }}
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
+                    <div class="second-row-item">
+                        <h4
+                            style="color: var(--white); font-weight: 700; margin-bottom: var(--space-4); font-size: var(--text-lg);">
+                            Useful Links</h4>
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li style="margin-bottom: var(--space-2);">
+                                <a href="{% url 'core:about' %}"
+                                    style="color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: var(--space-2);">
+                                    <i class="uil uil-angle-right" style="color: #FF6B35;"></i>
+                                    About Us
+                                </a>
+                            </li>
+                            <li style="margin-bottom: var(--space-2);">
+                                <a href="{% url 'core:contact' %}"
+                                    style="color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: var(--space-2);">
+                                    <i class="uil uil-angle-right" style="color: #FF6B35;"></i>
+                                    Contact Us
+                                </a>
+                            </li>
+                            <li style="margin-bottom: var(--space-2);">
+                                <a href="{% url 'core:terms' %}"
+                                    style="color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: var(--space-2);">
+                                    <i class="uil uil-angle-right" style="color: #FF6B35;"></i>
+                                    Terms & Conditions
+                                </a>
+                            </li>
+                            <li style="margin-bottom: var(--space-2);">
+                                <a href="{% url 'core:privacy' %}"
+                                    style="color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: var(--space-2);">
+                                    <i class="uil uil-angle-right" style="color: #FF6B35;"></i>
+                                    Privacy Policy
+                                </a>
+                            </li>
+                            <li style="margin-bottom: var(--space-2);">
+                                <a href="{% url 'core:faq' %}"
+                                    style="color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: var(--space-2);">
+                                    <i class="uil uil-angle-right" style="color: #FF6B35;"></i>
+                                    FAQ
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
+                    <div class="second-row-item">
+                        <h4
+                            style="color: var(--white); font-weight: 700; margin-bottom: var(--space-4); font-size: var(--text-lg);">
+                            Account</h4>
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            {% if user.is_authenticated %}
+                            <li style="margin-bottom: var(--space-2);">
+                                <a href="{% url 'users:dashboard.profile' %}"
+                                    style="color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: var(--space-2);">
+                                    <i class="uil uil-angle-right" style="color: #FF6B35;"></i>
+                                    Profile
+                                </a>
+                            </li>
+                            <li style="margin-bottom: var(--space-2);">
+                                <a href="{% url 'users:dashboard.orders' %}"
+                                    style="color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: var(--space-2);">
+                                    <i class="uil uil-angle-right" style="color: #FF6B35;"></i>
+                                    My Orders
+                                </a>
+                            </li>
+                            <li style="margin-bottom: var(--space-2);">
+                                <a href="{% url 'users:dashboard.wishlist' %}"
+                                    style="color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: var(--space-2);">
+                                    <i class="uil uil-angle-right" style="color: #FF6B35;"></i>
+                                    My Wishlist
+                                </a>
+                            </li>
+                            <li style="margin-bottom: var(--space-2);">
+                                <a href="{% url 'users:dashboard.addresses' %}"
+                                    style="color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: var(--space-2);">
+                                    <i class="uil uil-angle-right" style="color: #FF6B35;"></i>
+                                    My Addresses
+                                </a>
+                            </li>
+                            <li style="margin-bottom: var(--space-2);">
+                                <a href="#"
+                                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                                    style="color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: var(--space-2);">
+                                    <i class="uil uil-angle-right" style="color: #FF6B35;"></i>
+                                    Logout
+                                </a>
+                            </li>
+                            {% else %}
+                            <li style="margin-bottom: var(--space-2);">
+                                <a href="{% url 'users:login' %}"
+                                    style="color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: var(--space-2);">
+                                    <i class="uil uil-angle-right" style="color: #FF6B35;"></i>
+                                    Sign In
+                                </a>
+                            </li>
+                            <li style="margin-bottom: var(--space-2);">
+                                <a href="{% url 'users:signup' %}"
+                                    style="color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: var(--space-2);">
+                                    <i class="uil uil-angle-right" style="color: #FF6B35;"></i>
+                                    Sign Up
+                                </a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
+                    <div class="second-row-item-app">
+                        <h4
+                            style="color: var(--white); font-weight: 700; margin-bottom: var(--space-4); font-size: var(--text-lg);">
+                            Download App</h4>
+                        <ul
+                            style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-3);">
+                            <li>
+                                <a href="#" style="display: inline-block; transition: transform 0.3s ease;">
+                                    <img src="{% static 'frontend/images/download-1.svg' %}" alt="Download on App Store"
+                                        style="width: 150px; height: auto; border-radius: var(--radius-lg);">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" style="display: inline-block; transition: transform 0.3s ease;">
+                                    <img src="{% static 'frontend/images/download-2.svg' %}" alt="Get it on Google Play"
+                                        style="width: 150px; height: auto; border-radius: var(--radius-lg);">
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="second-row-item-payment" style="margin-top: var(--space-6);">
+                        <h4
+                            style="color: var(--white); font-weight: 700; margin-bottom: var(--space-4); font-size: var(--text-lg);">
+                            Payment Methods</h4>
+                        <div class="footer-payments">
+                            <img src="{% static 'frontend/images/payment-methods.png' %}" alt="Payment Methods"
+                                style="max-width: 100%; height: auto; opacity: 0.8;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Bottom Section -->
+    <div class="footer-last-row" style="padding: var(--space-6) 0; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="copyright-text"
+                        style="text-align: center; color: rgba(255, 255, 255, 0.7); font-size: var(--text-sm);">
+                        <i class="uil uil-copyright"></i> Copyright {% now 'Y' %} <b style="color: #FF6B35;">{{
+                            settings.site_name|default:'DhakaOn.com' }}</b>. All rights reserved
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .footer a:hover {
+        color: #FF6B35 !important;
+        transform: translateX(4px);
+    }
+
+    .social-links-footer a:hover {
+        background: var(--primary-gradient) !important;
+        transform: translateY(-4px) !important;
+        box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+    }
+
+    .second-row-item-app a:hover img {
+        transform: scale(1.05);
+    }
+</style>
